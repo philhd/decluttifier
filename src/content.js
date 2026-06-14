@@ -1,6 +1,6 @@
-// Deshittifier content script.
+// Decluttifier content script.
 //
-// Runs at document_start. All it does is toggle `dsh-<rule-id>` classes on
+// Runs at document_start. All it does is toggle `dcl-<rule-id>` classes on
 // <html> based on which rules are enabled in storage. The actual hiding is
 // done declaratively by styles.css. Because the work is CSS-class-based,
 // elements YouTube injects later (it's a SPA) are matched automatically —
@@ -8,13 +8,13 @@
 
 (function () {
   var host = location.hostname;
-  var rules = (typeof DSH_RULES !== "undefined" && DSH_RULES[host]) || [];
+  var rules = (typeof DCL_RULES !== "undefined" && DCL_RULES[host]) || [];
   if (rules.length === 0) return;
 
   var root = document.documentElement;
 
   function classFor(id) {
-    return "dsh-" + id;
+    return "dcl-" + id;
   }
 
   // Apply an enabled-map ({ ruleId: bool }) to the <html> classList.

@@ -1,10 +1,10 @@
-// Rule registry — the single source of truth for what Deshittifier can hide.
+// Rule registry — the single source of truth for what Decluttifier can hide.
 //
 // Shape: { "<hostname>": [ { id, label, description, default }, ... ] }
 //
 // Each rule's `id` maps to:
 //   - a storage flag (in the `enabled` map under chrome.storage.local), and
-//   - a CSS class `dsh-<id>` toggled on <html> by content.js, which the
+//   - a CSS class `dcl-<id>` toggled on <html> by content.js, which the
 //     selectors in styles.css are scoped under.
 //
 // Adding a new site is pure data: add a hostname key here, add matching
@@ -13,7 +13,7 @@
 // This file is loaded into BOTH the content script (shared isolated world)
 // and the popup (via <script src>), so it must stay dependency-free.
 
-var DSH_RULES = {
+var DCL_RULES = {
   "www.youtube.com": [
     {
       id: "hide-shorts",
@@ -38,7 +38,7 @@ var DSH_RULES = {
 
 // Make the registry reachable from the popup as well, without assuming a
 // module system. In the content script's isolated world `var` is enough;
-// in the popup we read DSH_RULES directly too.
+// in the popup we read DCL_RULES directly too.
 if (typeof window !== "undefined") {
-  window.DSH_RULES = DSH_RULES;
+  window.DCL_RULES = DCL_RULES;
 }

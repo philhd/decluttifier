@@ -1,4 +1,4 @@
-# Deshittifier
+# Decluttifier
 
 A browser extension that hides the stuff websites cram down your throat — as if it
 were never there. If everything's getting worse, a clever extension can at least take
@@ -33,12 +33,12 @@ Each is an independent toggle in the toolbar popup. Changes apply **live**, no r
 | ---------------- | ----------------------------------------------------------------- |
 | `manifest.json`  | MV3 manifest: permissions, the YouTube content script, the popup. |
 | `src/rules.js`   | The rule registry — per-site list of toggleable rules (the data). |
-| `src/styles.css` | Each rule's CSS, scoped under `html.dsh-<rule-id>`.                |
-| `src/content.js` | Reads settings, toggles `dsh-*` classes on `<html>`, live-updates. |
+| `src/styles.css` | Each rule's CSS, scoped under `html.dcl-<rule-id>`.                |
+| `src/content.js` | Reads settings, toggles `dcl-*` classes on `<html>`, live-updates. |
 | `popup/`         | The toolbar UI for flipping rules on and off.                     |
 
 A rule with id `hide-shorts` is hidden exactly when `<html>` has the class
-`dsh-hide-shorts`. `content.js` adds/removes that class based on `chrome.storage.local`.
+`dcl-hide-shorts`. `content.js` adds/removes that class based on `chrome.storage.local`.
 
 ## Install (load unpacked)
 
@@ -55,7 +55,7 @@ It's mostly data:
 
 1. **New rule for an existing site:** add an entry to that host in `src/rules.js`
    (`id`, `label`, `description`, `default`), then add selectors in `src/styles.css`
-   scoped under `html.dsh-<id>`.
+   scoped under `html.dcl-<id>`.
 2. **New site:** add a hostname key in `src/rules.js`, add its selectors in
    `src/styles.css`, and add the host to `content_scripts[].matches` in `manifest.json`.
 
@@ -64,3 +64,9 @@ It's mostly data:
 YouTube changes its markup over time, so selectors in `src/styles.css` occasionally need
 maintenance. They're kept conservative to avoid hiding anything you actually want; if a
 rule stops hiding something (or hides too much), adjust the relevant selector.
+
+**English UI only (for now).** Several selectors match on visible text or accessibility
+labels — e.g. `a[title="Shorts"]`, `aria-label="Playables"`, `tab-title="Shorts"`. YouTube
+localizes these, so on a non-English interface the sidebar and channel-tab rules won't
+match. Shelf/grid hiding (which keys off element types and `/shorts/` links) still works.
+Adding locale coverage is a welcome contribution — see "Adding rules or sites" above.

@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Packaging artifacts (e.g. zip for the Chrome Web Store)
+*.zip
+*.pem

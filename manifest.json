@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Deshittifier",
+  "name": "Decluttifier",
   "version": "0.1.0",
   "description": "Hide the stuff sites cram down your throat. v1: YouTube Shorts, Games/Playables, and feed clutter.",
+  "homepage_url": "https://github.com/philhardegen/decluttifier",
   "permissions": ["storage", "activeTab"],
   "action": {
-    "default_title": "Deshittifier",
+    "default_title": "Decluttifier",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

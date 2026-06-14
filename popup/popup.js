@@ -1,4 +1,4 @@
-// Deshittifier popup.
+// Decluttifier popup.
 //
 // Shows the rules for whatever site the current tab is on (resolved via the
 // activeTab permission, granted by the click that opened this popup) and lets
@@ -18,7 +18,7 @@
       host = "";
     }
 
-    var rules = (typeof DSH_RULES !== "undefined" && DSH_RULES[host]) || [];
+    var rules = (typeof DCL_RULES !== "undefined" && DCL_RULES[host]) || [];
 
     if (rules.length === 0) {
       siteEl.textContent = host || "this page";
