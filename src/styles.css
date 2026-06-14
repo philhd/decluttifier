@@ -20,6 +20,7 @@ html.dcl-hide-shorts ytd-rich-shelf-renderer[is-shorts],
 html.dcl-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
 html.dcl-hide-shorts grid-shelf-view-model,
 html.dcl-hide-shorts ytm-shorts-lockup-view-model,
+html.dcl-hide-shorts ytm-shorts-lockup-view-model-v2,
 /* Individual Shorts surfaced in the home/subscriptions grid */
 html.dcl-hide-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
 /* Shorts in search results */
