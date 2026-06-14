@@ -48,9 +48,15 @@
 
   function merge(base, override) {
     var out = {};
-    for (var k in base) out[k] = base[k];
+    for (var k in base) {
+      if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    }
     if (override) {
-      for (var k2 in override) out[k2] = override[k2];
+      for (var k2 in override) {
+        if (Object.prototype.hasOwnProperty.call(override, k2)) {
+          out[k2] = override[k2];
+        }
+      }
     }
     return out;
   }

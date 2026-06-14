@@ -2,11 +2,12 @@
   "manifest_version": 3,
   "name": "Decluttifier",
   "version": "0.1.0",
+  "minimum_chrome_version": "111",
   "description": "Hide the stuff sites cram down your throat. v1: YouTube Shorts, Games/Playables, and feed clutter.",
   "homepage_url": "https://github.com/philhardegen/decluttifier",
   "permissions": ["storage", "activeTab"],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'"
   },
   "action": {
     "default_title": "Decluttifier",

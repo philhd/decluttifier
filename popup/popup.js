@@ -22,8 +22,11 @@
 
     if (rules.length === 0) {
       siteEl.textContent = host || "this page";
-      rulesEl.innerHTML =
-        '<p class="empty">No rules for this site yet.</p>';
+      rulesEl.textContent = "";
+      var empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "No rules for this site yet.";
+      rulesEl.appendChild(empty);
       return;
     }
 
