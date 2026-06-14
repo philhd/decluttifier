@@ -63,6 +63,16 @@ whole thing is ~150 lines of dependency-free HTML/CSS/JS.
   plus `script-src 'self'` / `img-src 'self'`, so the browser **blocks** any attempt to
   phone home, load a remote script, or beacon data out — even if a future edit tried to.
 - **No remote code, no eval, no analytics.** Everything that runs ships in this repo.
+- **The site can tell the extension is running (by design, and that's all it learns).**
+  To hide things, the content script adds CSS classes (`dcl-hide-shorts`, `dcl-hide-games`,
+  …) to YouTube's own `<html>` element so the stylesheet can target them. Scripts on the
+  page can read those classes, so YouTube — or anything it loads — can detect that
+  Decluttifier is installed and see **which rules you've enabled**. This is inherent to any
+  CSS-based content script: the markers have to live on the page's DOM in order to style it.
+  Nothing is read back and nothing is sent anywhere — the only thing exposed is the set of
+  toggles you've turned on, and only to the site you're actively using them on. The class
+  names are kept human-readable on purpose (so this repo stays easy to audit) rather than
+  obfuscated for stealth that a determined site could defeat anyway.
 
 > Note: the CSP protects the extension's own pages (the popup). MV3 provides no way to set
 > a CSP for content scripts — `src/content.js` running on YouTube is governed by YouTube's
