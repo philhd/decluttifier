@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Deshittifier</h1>
+      <p id="site" class="site"></p>
+    </header>
+    <main id="rules" class="rules">
+      <!-- rule toggles injected by popup.js -->
+    </main>
+    <!-- rules.js must load first so DSH_RULES is available to popup.js -->
+    <script src="../src/rules.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

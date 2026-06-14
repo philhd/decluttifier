@@ -1,0 +1,76 @@
+/*
+ * Deshittifier — YouTube rules.
+ *
+ * Every rule is scoped under an <html> class (dsh-<rule-id>) that content.js
+ * toggles based on storage. When the class is absent the selectors match
+ * nothing, so this file is inert until a rule is enabled.
+ *
+ * YouTube's DOM is dynamic and changes over time — these selectors are a
+ * starting set and may need maintenance. Keep them conservative so we never
+ * hide content the user actually wants.
+ */
+
+/* =========================================================================
+ * hide-shorts
+ * ========================================================================= */
+
+/* Dedicated Shorts shelves (home, subscriptions, etc.) */
+html.dsh-hide-shorts ytd-reel-shelf-renderer,
+html.dsh-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.dsh-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.dsh-hide-shorts grid-shelf-view-model,
+html.dsh-hide-shorts ytm-shorts-lockup-view-model,
+/* Individual Shorts surfaced in the home/subscriptions grid */
+html.dsh-hide-shorts ytd-rich-item-renderer:has(a[href^="/shorts"]),
+/* Shorts in search results */
+html.dsh-hide-shorts ytd-video-renderer:has(a[href^="/shorts"]),
+/* Shorts in the watch-page related column */
+html.dsh-hide-shorts ytd-compact-video-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* Left sidebar (full guide + mini guide) Shorts entry */
+html.dsh-hide-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.dsh-hide-shorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.dsh-hide-shorts ytd-mini-guide-entry-renderer:has([title="Shorts"]) {
+  display: none !important;
+}
+
+/* Shorts tab on a channel page */
+html.dsh-hide-shorts yt-tab-shape[tab-title="Shorts"],
+html.dsh-hide-shorts tp-yt-paper-tab:has(> .tab-content[title="Shorts"]) {
+  display: none !important;
+}
+
+/* =========================================================================
+ * hide-games  (Playables / Games)
+ * ========================================================================= */
+
+html.dsh-hide-games ytd-guide-entry-renderer:has(a[title="Playables"]),
+html.dsh-hide-games ytd-guide-entry-renderer:has(a[title="Games"]),
+html.dsh-hide-games ytd-mini-guide-entry-renderer[aria-label="Playables"],
+html.dsh-hide-games ytd-mini-guide-entry-renderer[aria-label="Games"],
+html.dsh-hide-games ytd-rich-section-renderer:has([href^="/playables"]) {
+  display: none !important;
+}
+
+/* =========================================================================
+ * hide-clutter
+ * ========================================================================= */
+
+/* Mixes / radios in feeds and the related column */
+html.dsh-hide-clutter ytd-compact-radio-renderer,
+html.dsh-hide-clutter ytd-radio-renderer,
+/* "People also watched" and other injected promo/news shelves */
+html.dsh-hide-clutter ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+html.dsh-hide-clutter ytd-rich-section-renderer:has(ytd-brand-video-shelf-renderer),
+/* Merch shelf under videos */
+html.dsh-hide-clutter ytd-merch-shelf-renderer {
+  display: none !important;
+}
+
+/* End-screen suggested-video cards over the player */
+html.dsh-hide-clutter .ytp-ce-element,
+html.dsh-hide-clutter .ytp-endscreen-content {
+  display: none !important;
+}

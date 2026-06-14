@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Deshittifier",
+  "version": "0.1.0",
+  "description": "Hide the stuff sites cram down your throat. v1: YouTube Shorts, Games/Playables, and feed clutter.",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_title": "Deshittifier",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["src/styles.css"],
+      "js": ["src/rules.js", "src/content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
