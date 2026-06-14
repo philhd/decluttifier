@@ -5,6 +5,9 @@
   "description": "Hide the stuff sites cram down your throat. v1: YouTube Shorts, Games/Playables, and feed clutter.",
   "homepage_url": "https://github.com/philhardegen/decluttifier",
   "permissions": ["storage", "activeTab"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
   "action": {
     "default_title": "Decluttifier",
     "default_popup": "popup/popup.html",

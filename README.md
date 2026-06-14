@@ -39,6 +39,35 @@ Each is an independent toggle in the toolbar popup. Changes apply **live**, no r
 A rule with id `hide-shorts` is hidden exactly when `<html>` has the class
 `dcl-hide-shorts`. `content.js` adds/removes that class based on `chrome.storage.local`.
 
+## Security & privacy
+
+This extension is built to be easy to trust by an outsider reading the source. The
+whole thing is ~150 lines of dependency-free HTML/CSS/JS.
+
+- **Two narrow permissions.**
+  - `storage` — saves your on/off toggles to `chrome.storage.local` (local to your
+    machine; not `sync`, so nothing is sent to your Google account).
+  - `activeTab` — a deferred grant that only activates for the **current** tab when you
+    click the toolbar icon, and expires when that tab navigates. The popup uses it solely
+    to read the tab's `url` so it knows which site's rules to show.
+- **No code injection into arbitrary tabs.** There is **no `scripting` permission and no
+  `tabs` permission**. The only code that runs inside a page is the content script, and it
+  is injected **only on `www.youtube.com`** (`content_scripts[].matches`). On any other
+  site, no extension code runs in the page at all — so it cannot read the DOM, cookies, or
+  form data of sites it has no rules for.
+- **What `activeTab` can and can't see.** It exposes a tab's `url`, `pendingUrl`, `title`,
+  and `favIconUrl` (the popup reads only `url`). It does **not** expose page content — that
+  would require the `scripting` permission this extension doesn't request.
+- **No network access, enforced.** The code makes zero network requests, and the popup's
+  Content-Security-Policy (`extension_pages` in `manifest.json`) sets `connect-src 'none'`
+  plus `script-src 'self'` / `img-src 'self'`, so the browser **blocks** any attempt to
+  phone home, load a remote script, or beacon data out — even if a future edit tried to.
+- **No remote code, no eval, no analytics.** Everything that runs ships in this repo.
+
+> Note: the CSP protects the extension's own pages (the popup). MV3 provides no way to set
+> a CSP for content scripts — `src/content.js` running on YouTube is governed by YouTube's
+> CSP. The content script only toggles CSS classes; it makes no network calls.
+
 ## Install (load unpacked)
 
 Works in any Chromium browser (Chrome, Edge, Brave, Arc, …):
