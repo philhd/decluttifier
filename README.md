@@ -1,8 +1,7 @@
 # Decluttifier
 
 A browser extension that hides the stuff websites cram down your throat — as if it
-were never there. If everything's getting worse, a clever extension can at least take
-some of the harsh edges off.
+were never there. If everything's getting worse, we can at least try to make things less worse.
 
 **v1 targets desktop YouTube** (`www.youtube.com`) and can hide:
 
