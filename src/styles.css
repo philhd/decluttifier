@@ -59,9 +59,21 @@ html.dcl-hide-games ytd-rich-section-renderer:has([href^="/playables"]) {
  * hide-clutter
  * ========================================================================= */
 
-/* Mixes / radios in feeds and the related column */
+/* Mixes / radios in feeds and the related column.
+ *
+ * Mix and radio playlists all use IDs that begin with "RD", so a `list=RD`
+ * href is the most stable signal — it survives YouTube renaming its renderers.
+ * The legacy *-radio-renderer elements are kept for older surfaces; the newer
+ * yt-lockup-view-model is what the home feed and watch-page related column use
+ * today. We hide the outer ytd-rich-item-renderer in grids so no empty slot
+ * is left behind. */
 html.dcl-hide-clutter ytd-compact-radio-renderer,
 html.dcl-hide-clutter ytd-radio-renderer,
+html.dcl-hide-clutter ytd-rich-item-renderer:has(a[href*="list=RD"]),
+html.dcl-hide-clutter ytd-video-renderer:has(a[href*="list=RD"]),
+html.dcl-hide-clutter ytd-compact-video-renderer:has(a[href*="list=RD"]),
+html.dcl-hide-clutter yt-lockup-view-model:has(a[href*="list=RD"]),
+html.dcl-hide-clutter ytd-rich-item-renderer:has(yt-lockup-view-model a[href*="list=RD"]),
 /* "People also watched" and other injected promo/news shelves */
 html.dcl-hide-clutter ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
 html.dcl-hide-clutter ytd-rich-section-renderer:has(ytd-brand-video-shelf-renderer),
