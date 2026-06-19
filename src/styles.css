@@ -87,3 +87,38 @@ html.dcl-hide-clutter .ytp-ce-element,
 html.dcl-hide-clutter .ytp-endscreen-content {
   display: none !important;
 }
+
+/* =========================================================================
+ * hide-voice-search
+ * ========================================================================= */
+
+/* The mic button inside the search input box. Matching on aria-label keeps
+ * the selector tied to the semantic element rather than its position, but
+ * the *= match is English-only — if YT ships localized labels we'll need
+ * to fall back to structural targeting. */
+html.dcl-hide-voice-search yt-searchbox .ytSearchboxComponentInputBox button-view-model:has(button[aria-label*="voice" i]) {
+  display: none !important;
+}
+
+/* =========================================================================
+ * hide-ask-button
+ * ========================================================================= */
+
+/* The "Ask" button next to the mic. The class `ytSearchboxComponentActionsButton`
+ * is shared with (and reused inside) the regular search button, so we anchor
+ * on the wrapper `.ytSearchboxComponentActions` instead, which is unique to the
+ * Ask button's group. */
+html.dcl-hide-ask-button yt-searchbox .ytSearchboxComponentActions {
+  display: none !important;
+}
+
+/* =========================================================================
+ * hide-ai-suggestions
+ * ========================================================================= */
+
+/* The "Ask YouTube" block (header + AI chip listbox) inside the search
+ * dropdown. Leaves regular typeahead (#i0) and "Report search predictions"
+ * untouched. */
+html.dcl-hide-ai-suggestions yt-searchbox .ytSearchboxComponentAiSuggestionsContainer {
+  display: none !important;
+}

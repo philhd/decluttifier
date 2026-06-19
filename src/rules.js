@@ -33,6 +33,24 @@ var DCL_RULES = {
       description: "Mixes, 'people also watched', promo/news shelves, merch shelves, and end-screen suggestions.",
       default: false,
     },
+    {
+      id: "hide-voice-search",
+      label: "Hide voice search button",
+      description: "The microphone button inside the search box.",
+      default: true,
+    },
+    {
+      id: "hide-ask-button",
+      label: 'Hide "Ask" button',
+      description: "The Ask YouTube button inside the search box.",
+      default: true,
+    },
+    {
+      id: "hide-ai-suggestions",
+      label: "Hide AI suggestions in search dropdown",
+      description: '"Ask YouTube" header and prompt chips that appear when you focus the search box.',
+      default: true,
+    },
   ],
 };
 
