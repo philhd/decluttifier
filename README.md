@@ -10,6 +10,7 @@ were never there. If everything's getting worse, we can at least try to make thi
 - **Games / Playables** — the sidebar entry and any games shelves.
 - **Feed clutter** — mixes, "people also watched", promo/news shelves, merch shelves,
   and end-screen suggestion cards (off by default).
+- **Feed filter chips** — the topic filter chip bar above the home feed (off by default).
 
 Each is an independent toggle in the toolbar popup. Changes apply **live**, no reload.
 

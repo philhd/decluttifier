@@ -122,3 +122,15 @@ html.dcl-hide-ask-button yt-searchbox .ytSearchboxComponentActions {
 html.dcl-hide-ai-suggestions yt-searchbox .ytSearchboxComponentAiSuggestionsContainer {
   display: none !important;
 }
+
+/* =========================================================================
+ * hide-feed-filter-chips
+ * ========================================================================= */
+
+/* The topic filter chip bar that sits above the home feed (All, Music,
+ * Podcasts, AI, plus algorithm-suggested topics). It renders inside the rich
+ * grid's #header; hiding the renderer itself collapses the whole bar including
+ * its scroll arrows. */
+html.dcl-hide-feed-filter-chips ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}

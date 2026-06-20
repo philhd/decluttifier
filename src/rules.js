@@ -51,6 +51,12 @@ var DCL_RULES = {
       description: '"Ask YouTube" header and prompt chips that appear when you focus the search box.',
       default: true,
     },
+    {
+      id: "hide-feed-filter-chips",
+      label: "Hide feed filter chips",
+      description: 'The topic filter chip bar above the home feed ("All", "Music", "Podcasts", "AI", etc.).',
+      default: false,
+    },
   ],
 };
 
