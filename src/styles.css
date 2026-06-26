@@ -134,3 +134,26 @@ html.dcl-hide-ai-suggestions yt-searchbox .ytSearchboxComponentAiSuggestionsCont
 html.dcl-hide-feed-filter-chips ytd-feed-filter-chip-bar-renderer {
   display: none !important;
 }
+
+/* =========================================================================
+ * hide-posts  (community / "backstage" posts)
+ * ========================================================================= */
+
+/* Channel posts (text + image cards, like a social feed) that YouTube injects
+ * into the home grid.
+ *
+ * In practice these arrive as a "Latest YouTube posts" shelf
+ * (ytd-rich-section-renderer > ytd-rich-shelf-renderer) that mixes posts with
+ * a few of the channel's recent videos and carries its own "Show more"/"Show
+ * less" expander buttons. Hiding the whole section containing a post removes
+ * the heading, every item, and those buttons in one go — :has(ytd-post-renderer)
+ * keeps it scoped to posts shelves and never touches an ordinary video shelf.
+ *
+ * The other two selectors are belt-and-suspenders for posts that appear on
+ * their own: a standalone post card in the grid (we hide the ytd-rich-item-
+ * renderer wrapper so no empty slot is left) and any bare ytd-post-renderer. */
+html.dcl-hide-posts ytd-rich-section-renderer:has(ytd-post-renderer),
+html.dcl-hide-posts ytd-rich-item-renderer:has(ytd-post-renderer),
+html.dcl-hide-posts ytd-post-renderer {
+  display: none !important;
+}

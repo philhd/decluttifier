@@ -11,6 +11,8 @@ were never there. If everything's getting worse, we can at least try to make thi
 - **Feed clutter** — mixes, "people also watched", promo/news shelves, merch shelves,
   and end-screen suggestion cards (off by default).
 - **Feed filter chips** — the topic filter chip bar above the home feed (off by default).
+- **Community posts** — the "Latest YouTube posts" shelf of Twitter-style channel posts
+  (text/image cards) in the home feed, including its Show more/less buttons.
 
 Each is an independent toggle in the toolbar popup. Changes apply **live**, no reload.
 

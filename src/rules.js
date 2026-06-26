@@ -57,6 +57,12 @@ var DCL_RULES = {
       description: 'The topic filter chip bar above the home feed ("All", "Music", "Podcasts", "AI", etc.).',
       default: false,
     },
+    {
+      id: "hide-posts",
+      label: "Hide community posts",
+      description: 'The "Latest YouTube posts" shelf (Twitter-style text/image cards, plus its Show more/less buttons) and any standalone posts in the home feed.',
+      default: true,
+    },
   ],
 };
 
