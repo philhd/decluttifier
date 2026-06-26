@@ -17,6 +17,8 @@ were never there. If everything's getting worse, we can at least try to make thi
   shelf in the home feed.
 - **More from YouTube** — the left-sidebar section promoting Premium, YouTube TV, Music,
   and Kids.
+- **Explore** — the left-sidebar Explore section (Trending, Shopping, Music, Movies & TV,
+  Gaming, etc.).
 
 Each is an independent toggle in the toolbar popup. Changes apply **live**, no reload.
 

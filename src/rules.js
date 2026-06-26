@@ -75,6 +75,12 @@ var DCL_RULES = {
       description: "The left-sidebar section promoting Premium, YouTube TV, Music, and Kids.",
       default: true,
     },
+    {
+      id: "hide-explore",
+      label: 'Hide "Explore" section',
+      description: "The left-sidebar Explore section (Trending, Shopping, Music, Movies & TV, Gaming, etc.).",
+      default: true,
+    },
   ],
 };
 

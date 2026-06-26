@@ -184,3 +184,24 @@ html.dcl-hide-explore-topics ytd-chips-shelf-with-video-shelf-renderer {
 html.dcl-hide-more-from-youtube ytd-guide-section-renderer:has(a[href="/premium"]) {
   display: none !important;
 }
+
+/* =========================================================================
+ * hide-explore
+ * ========================================================================= */
+
+/* The "Explore" section in the left guide (Trending, Shopping, Music, Movies &
+ * TV, Gaming, ...). Like the section above we can't match the <h3> text, so we
+ * anchor on the entries' hrefs.
+ *
+ * We deliberately anchor ONLY on reserved feed/section paths (/feed/storefront,
+ * /feed/trending, /gaming, /podcasts) and NOT on the channel-ID links some
+ * entries use (Shopping, Music). Those /channel/UC... links can also appear in
+ * the user's Subscriptions section, so anchoring on them would risk hiding all
+ * their subscriptions. The reserved paths are unique to Explore. Any one match
+ * hides the whole section, heading included. */
+html.dcl-hide-explore ytd-guide-section-renderer:has(a[href="/feed/storefront"]),
+html.dcl-hide-explore ytd-guide-section-renderer:has(a[href="/feed/trending"]),
+html.dcl-hide-explore ytd-guide-section-renderer:has(a[href="/gaming"]),
+html.dcl-hide-explore ytd-guide-section-renderer:has(a[href="/podcasts"]) {
+  display: none !important;
+}
