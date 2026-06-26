@@ -69,6 +69,12 @@ var DCL_RULES = {
       description: "The AI-generated topic-chip carousel and its attached video shelf in the home feed.",
       default: true,
     },
+    {
+      id: "hide-more-from-youtube",
+      label: 'Hide "More from YouTube"',
+      description: "The left-sidebar section promoting Premium, YouTube TV, Music, and Kids.",
+      default: true,
+    },
   ],
 };
 

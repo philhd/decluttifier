@@ -171,3 +171,16 @@ html.dcl-hide-explore-topics ytd-rich-section-renderer:has(ytd-chips-shelf-with-
 html.dcl-hide-explore-topics ytd-chips-shelf-with-video-shelf-renderer {
   display: none !important;
 }
+
+/* =========================================================================
+ * hide-more-from-youtube
+ * ========================================================================= */
+
+/* The "More from YouTube" section in the left guide (Premium, YouTube TV,
+ * Music, Kids). The guide has several ytd-guide-section-renderer blocks with
+ * no distinguishing IDs, and CSS can't match the <h3> text, so we anchor on
+ * the Premium entry's href="/premium" — it's unique to this section and
+ * locale-independent. Hiding the section takes the heading with it. */
+html.dcl-hide-more-from-youtube ytd-guide-section-renderer:has(a[href="/premium"]) {
+  display: none !important;
+}
