@@ -13,6 +13,8 @@ were never there. If everything's getting worse, we can at least try to make thi
 - **Feed filter chips** — the topic filter chip bar above the home feed (off by default).
 - **Community posts** — the "Latest YouTube posts" shelf of Twitter-style channel posts
   (text/image cards) in the home feed, including its Show more/less buttons.
+- **Explore more topics** — the AI-generated topic-chip carousel and its attached video
+  shelf in the home feed.
 
 Each is an independent toggle in the toolbar popup. Changes apply **live**, no reload.
 

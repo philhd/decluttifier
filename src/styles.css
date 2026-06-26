@@ -157,3 +157,17 @@ html.dcl-hide-posts ytd-rich-item-renderer:has(ytd-post-renderer),
 html.dcl-hide-posts ytd-post-renderer {
   display: none !important;
 }
+
+/* =========================================================================
+ * hide-explore-topics  ("Explore more topics")
+ * ========================================================================= */
+
+/* The "Explore more topics" section: a row of AI-generated topic chips
+ * ("Fancy kitchen gear", "90s alternative rock", ...) stapled onto a video
+ * shelf. The whole thing is a ytd-chips-shelf-with-video-shelf-renderer, which
+ * is unique to this surface, so hiding the rich section that contains one
+ * removes the heading, chips, videos, and Show more/less buttons together. */
+html.dcl-hide-explore-topics ytd-rich-section-renderer:has(ytd-chips-shelf-with-video-shelf-renderer),
+html.dcl-hide-explore-topics ytd-chips-shelf-with-video-shelf-renderer {
+  display: none !important;
+}

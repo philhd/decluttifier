@@ -63,6 +63,12 @@ var DCL_RULES = {
       description: 'The "Latest YouTube posts" shelf (Twitter-style text/image cards, plus its Show more/less buttons) and any standalone posts in the home feed.',
       default: true,
     },
+    {
+      id: "hide-explore-topics",
+      label: 'Hide "Explore more topics"',
+      description: "The AI-generated topic-chip carousel and its attached video shelf in the home feed.",
+      default: true,
+    },
   ],
 };
 
