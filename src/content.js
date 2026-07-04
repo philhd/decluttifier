@@ -13,6 +13,11 @@
 
   var root = document.documentElement;
 
+  // Rule ids must be safe class-name tokens. scripts/check.js enforces this
+  // shape in the registry; re-checking here means a malformed id can never
+  // reach classList.
+  var SAFE_ID = /^[a-z][a-z0-9-]*$/;
+
   function classFor(id) {
     return "dcl-" + id;
   }
@@ -20,6 +25,7 @@
   // Apply an enabled-map ({ ruleId: bool }) to the <html> classList.
   function apply(enabled) {
     rules.forEach(function (rule) {
+      if (typeof rule.id !== "string" || !SAFE_ID.test(rule.id)) return;
       var on = Object.prototype.hasOwnProperty.call(enabled, rule.id)
         ? enabled[rule.id]
         : rule.default;

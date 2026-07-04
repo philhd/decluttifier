@@ -54,6 +54,7 @@ The same feed with Decluttifier on — just videos:
 | `src/styles.css` | Each rule's CSS, scoped under `html.dcl-<rule-id>`.                |
 | `src/content.js` | Reads settings, toggles `dcl-*` classes on `<html>`, live-updates. |
 | `popup/`         | The toolbar UI for flipping rules on and off.                     |
+| `scripts/check.js` | Safety-envelope checker: proves the registry is data-only and the CSS stays in the safe subset (see below). |
 
 A rule with id `hide-shorts` is hidden exactly when `<html>` has the class
 `dcl-hide-shorts`. `content.js` adds/removes that class based on `chrome.storage.local`.
@@ -82,6 +83,15 @@ whole thing is ~150 lines of dependency-free HTML/CSS/JS.
   plus `script-src 'self'` / `img-src 'self'`, so the browser **blocks** any attempt to
   phone home, load a remote script, or beacon data out — even if a future edit tried to.
 - **No remote code, no eval, no analytics.** Everything that runs ships in this repo.
+- **Rule additions are machine-checked data.** Adding a rule only touches the rule
+  registry and the CSS, and `node scripts/check.js` (zero dependencies) enforces that
+  both stay inert: the registry body must parse as **strict JSON** (data, provably not
+  code — the file runs as a script in two contexts), rule ids must be safe class-name
+  tokens and globally unique, registry hosts must match `manifest.json` exactly, and
+  every CSS selector must be scoped under a known `html.dcl-<id>` with properties from
+  a layout-only allowlist — no `url()`, `@import`, `content:`, or escape sequences, so
+  CSS-based beacons and text injection are structurally impossible. The executable core
+  (`content.js`, `popup.js`) never changes for a new rule.
 - **The site can tell the extension is running (by design, and that's all it learns).**
   To hide things, the content script adds CSS classes (`dcl-hide-shorts`, `dcl-hide-games`,
   …) to YouTube's own `<html>` element so the stylesheet can target them. Scripts on the
@@ -108,13 +118,23 @@ Works in any Chromium browser (Chrome, Edge, Brave, Arc, …):
 
 ## Adding rules or sites
 
-It's mostly data:
+It's pure data, and the checker proves it stays that way:
 
 1. **New rule for an existing site:** add an entry to that host in `src/rules.js`
-   (`id`, `label`, `description`, `default`), then add selectors in `src/styles.css`
+   (`id`, `label`, `description`, `default`) — the registry body between the
+   `<dcl-rules-json>` markers is strict JSON — then add selectors in `src/styles.css`
    scoped under `html.dcl-<id>`.
 2. **New site:** add a hostname key in `src/rules.js`, add its selectors in
-   `src/styles.css`, and add the host to `content_scripts[].matches` in `manifest.json`.
+   `src/styles.css`, and add the host to `content_scripts[].matches` in `manifest.json`
+   (exact-host `https://<host>/*` patterns only).
+3. **Run `node scripts/check.js`.** It fails if the registry isn't strict JSON, an id
+   is unsafe or duplicated, a selector isn't scoped under a known `html.dcl-<id>`, a
+   property is outside the layout allowlist, anything exfiltration-shaped (`url()`,
+   `@import`, escapes) appears in the CSS, or registry hosts and manifest hosts drift
+   apart.
+
+If the checker passes, the change can't have touched executable code — review new
+rules for correctness (do they hide the right thing?), not security.
 
 ## Caveats
 
