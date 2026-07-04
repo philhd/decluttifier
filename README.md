@@ -22,6 +22,16 @@ were never there. If everything's getting worse, we can at least try to make thi
 
 Each is an independent toggle in the toolbar popup. Changes apply **live**, no reload.
 
+## Before / after
+
+The YouTube home feed as delivered — topic chips, a Shorts shelf:
+
+![YouTube home feed before: a topic-chip filter bar across the top and a shelf of Shorts below the first row of videos](screenshots/before.png)
+
+The same feed with Decluttifier on — just videos:
+
+![YouTube home feed after: only regular video thumbnails in a clean grid](screenshots/after.png)
+
 ## Design principles
 
 - **Minimum permissions.** The extension requests only `storage` (to remember your
