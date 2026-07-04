@@ -186,6 +186,20 @@ html.dcl-hide-more-from-youtube ytd-guide-section-renderer:has(a[href="/premium"
 }
 
 /* =========================================================================
+ * hide-feed-nudges  ("Looking for something different?")
+ * ========================================================================= */
+
+/* Feed nudge cards that take a video's slot in the home grid and pitch a
+ * different feed ("New to you" / For You chips). They render as a
+ * ytd-feed-nudge-renderer inside a ytd-rich-item-renderer; hiding the outer
+ * rich item removes the card without leaving an empty grid slot, and the bare
+ * selector catches any nudge rendered outside the grid. */
+html.dcl-hide-feed-nudges ytd-rich-item-renderer:has(ytd-feed-nudge-renderer),
+html.dcl-hide-feed-nudges ytd-feed-nudge-renderer {
+  display: none !important;
+}
+
+/* =========================================================================
  * hide-explore
  * ========================================================================= */
 

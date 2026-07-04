@@ -76,6 +76,12 @@ var DCL_RULES = {
       default: true,
     },
     {
+      id: "hide-feed-nudges",
+      label: "Hide feed nudges",
+      description: 'Nudge cards in the home grid that take a video\'s slot to promote another feed ("Looking for something different?").',
+      default: true,
+    },
+    {
       id: "hide-explore",
       label: 'Hide "Explore" section',
       description: "The left-sidebar Explore section (Trending, Shopping, Music, Movies & TV, Gaming, etc.).",
