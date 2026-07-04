@@ -135,6 +135,15 @@ html.dcl-hide-feed-filter-chips ytd-feed-filter-chip-bar-renderer {
   display: none !important;
 }
 
+/* The masthead's fixed backdrop (#frosted-glass) is sized by the with-chipbar
+ * class to masthead + chip bar (112px), not by measuring the bar. With the bar
+ * hidden, the grid moves up flush under the masthead, and the extra 56px of
+ * backdrop would cover the top of the first video row — so shrink it back to
+ * masthead height. */
+html.dcl-hide-feed-filter-chips #frosted-glass.with-chipbar {
+  height: var(--ytd-masthead-height, 56px) !important;
+}
+
 /* =========================================================================
  * hide-posts  (community / "backstage" posts)
  * ========================================================================= */
